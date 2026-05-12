@@ -2,45 +2,64 @@
 const Patient = require('../models/patient');
 
 exports.list = async function() {
-    // Rellene aqui ...
     console.log("entra en el método list")
-    const patients = await Patient.find();
+    let patients = await Patient.find();
     console.log("patients: ", patients);
     return patients;
 }
 
 exports.read = async function(patientId) {
-    // Rellene aqui ...
+    let readPatient = await Patient.findOne({_id: patientId});
+    return readPatient;
 }
 
 exports.create = async function(body) {
-    // Rellene aqui ...
-    console.log("BODY: ", body);
-
+    let createPatient = await Patient.create(body);
+    console.log("Nuevo paciente: ", createPatient);
+    return createPatient;
 }
 
 exports.update= async function(patientId, body) {
-    // Rellene aqui ...
-    console.log("BODY: ", body);
+    let updatePatient = await Patient.findOneAndUpdate({_id:patientId}, body, {new: true});
+    console.log("Actualizamos al paciente: ", updatePatient);
     console.log("patientId: ", patientId);
+    return updatePatient;
 }
 
 exports.delete = async function(patientId) {
-    // Rellene aqui ...
+    let eliminatePatient = await Patient.deleteOne({_id:patientId});
+    return eliminatePatient;
 }
 
 exports.filterPatientsByCity = async function (city) {
-    // Rellene aqui ...
+    let patientsByCity = await Patient.find({city:city});
+    return patientsByCity;
 }
 
 exports.filterPatientsByDiagnosis = async function (diagnosis) {
-    // Rellene aqui ...
+    let patientsByDiagnosis = await Patient.find({"medicalHistory.diagnosis": diagnosis});
+    return patientsByDiagnosis;
 }
 
 exports.filterPatientsBySpeacialistAndDate = async function (specialist, sDate,fDate) {
-    // Rellene aqui ...
+    let patientsBySpeacialistAndDate = await Patient.find({
+        medicalHistory: {
+            $elemMatch: {
+                specialist: specialist,
+                date: {
+                    $gte: new Date(sDate),
+                    $lte: new Date(fDate)
+                }
+            }
+        }
+       
+    }
+     );
+    return patientsBySpeacialistAndDate;
 }
 
 exports.addPatientHistory = async function (patientId, medicalRecord) {
-    // Rellene aqui ...
+    let patientHistory = await Patient.findOneAndUpdate({_id:patientId},
+        {$push: {medicalHistory:medicalRecord}}, {new:true});
+    return patientHistory;
 }
