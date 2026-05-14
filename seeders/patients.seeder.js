@@ -5,7 +5,7 @@ const data = [
     {
         name: 'David',
         surname: 'Castellanos Yuste',
-        dni: 'G02-001',
+        dni: '12345678A',
         city: "Madrid",
         profession: ["Estudiante de Ingeniería Biomédica"],
         medicalHistory: []
@@ -13,7 +13,7 @@ const data = [
     {
         name: 'Sergio',
         surname: 'Carretero García',
-        dni: 'G02-002',
+        dni: '98765432B',
         city: "Madrid",
         profession: ["Estudiante de Ingeniería Biomédica"],
         medicalHistory: []
@@ -21,7 +21,7 @@ const data = [
     {
         name: 'Tae Hyun',
         surname: 'Paek Lee',
-        dni: 'G02-003',
+        dni: '12349876C',
         city: "Madrid",
         profession: ["Estudiante de Ingeniería Biomédica"],
         medicalHistory: []
